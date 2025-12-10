@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Fresher's Party Registration</title>
+ <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Righteous&display=swap" rel="stylesheet">
+ <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+ <style>
+ * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+ body {
+     display: flex; justify-content: center; align-items: center; min-height: 100vh;
+     background: linear-gradient(45deg, #ff00cc, #333399, #00ccff, #ff00cc);
+     background-size: 400% 400%;
+     animation: gradientBG 10s ease infinite;
+     padding: 20px; color: white;
+ }
+ @keyframes gradientBG {
+     0% { background-position: 0% 50%; }
+     50% { background-position: 100% 50%; }
+     100% { background-position: 0% 50%; }
+ }
+ .container {
+     width: 100%; max-width: 500px;
+     background: rgba(255, 255, 255, 0.1);
+     backdrop-filter: blur(20px);
+     border-radius: 20px;
+     border: 1px solid rgba(255, 255, 255, 0.2);
+     padding: 40px;
+     box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+ }
+ h1 {
+     font-family: 'Righteous', cursive; text-align: center; font-size: 2.5rem;
+     margin-bottom: 10px; text-transform: uppercase; letter-spacing: 2px;
+     text-shadow: 0 0 10px rgba(255, 0, 204, 0.7);
+ }
+ p.subtitle { text-align: center; color: rgba(255, 255, 255, 0.8); margin-bottom: 30px; }
+ form { display: grid; gap: 20px; }
+ .input-group { position: relative; }
+ .input-group input, .input-group select {
+     width: 100%; padding: 15px; background: rgba(0, 0, 0, 0.3);
+     border: 2px solid transparent; border-radius: 10px; color: #fff; font-size: 1rem;
+     outline: none; transition: 0.3s;
+ }
+ .input-group label {
+     position: absolute; left: 15px; top: 50%; transform: translateY(-50%);
+     color: rgba(255, 255, 255, 0.6); pointer-events: none; transition: 0.3s;
+     font-size: 0.9rem;
+ }
+ .input-group input:focus, .input-group input:valid,
+ .input-group select:focus, .input-group select:valid {
+     border-color: #00ccff; background: rgba(0, 0, 0, 0.5);
+ }
+ .input-group input:focus ~ label, .input-group input:valid ~ label,
+ .input-group select:focus ~ label, .input-group select:valid ~ label {
+     top: 0; font-size: 0.75rem; color: #00ccff; background: #222; padding: 0 5px;
+     border-radius: 5px;
+ }
+ select option { background: #333; color: white; }
+ .btn {
+     width: 100%; padding: 15px;
+     background: linear-gradient(90deg, #ff00cc, #3333ff);
+     border: none; border-radius: 50px; color: white; font-size: 1.1rem;
+     font-weight: bold; text-transform: uppercase; cursor: pointer; transition: 0.3s;
+ }
+ .btn:hover { transform: scale(1.02); box-shadow: 0 0 25px rgba(255, 0, 204, 0.7); }
+ .btn:disabled { background: #555; cursor: not-allowed; }
+
+ #success-view { display: none; text-align: center; animation: popIn 0.5s ease; }
+
+ @keyframes popIn {
+     0% { transform: scale(0.8); opacity: 0; }
+     100% { transform: scale(1); opacity: 1; }
+ }
+ .success-icon { font-size: 4rem; color: #00ffaa; margin-bottom: 20px; filter: drop-shadow(0 0 10px #00ffaa); }
+
+ .ticket-card {
+     background: white; color: black;
+     padding: 20px; border-radius: 15px;
+     margin-top: 20px; transform: rotate(-2deg);
+ }
+ .ticket-id {
+     font-family: 'Courier New', monospace; color: #ff00cc;
+     font-weight: bold; font-size: 1.2rem; margin-top: 10px;
+ }
+ </style>
+</head>
+
+<body>
+ <div class="container">
+
+ <!-- FORM SECTION -->
+ <div id="form-section">
+     <h1>Fresher's Party <i class="fas fa-glass-cheers"></i></h1>
+     <p class="subtitle">Join the celebration! Register below.</p>
+
+     <form id="regForm">
+         <input type="hidden" name="action" value="register">
+
+         <div class="input-group">
+             <input type="text" name="Name" required>
+             <label>Full Name</label>
+         </div>
+
+         <div class="input-group">
+             <input type="text" name="USN" required>
+             <label>USN / Roll No</label>
+         </div>
+
+         <div class="input-group">
+             <select name="Branch" required>
+                 <option value="" disabled selected></option>
+                 <option value="CSE">Computer Science (CSE)</option>
+                 <option value="ISE">Information Science (ISE)</option>
+                 <option value="ECE">Electronics (ECE)</option>
+                 <option value="ME">Mechanical (ME)</option>
+                 <option value="CV">Civil (CV)</option>
+             </select>
+             <label>Branch</label>
+         </div>
+
+         <div class="input-group">
+             <input type="email" name="Email" required>
+             <label>Email Address</label>
+         </div>
+
+         <div class="input-group">
+             <input type="tel" name="Phone" pattern="[0-9]{10}" required>
+             <label>Phone Number</label>
+         </div>
+
+         <!-- ❌ Removed wrong extra </div> -->
+
+         <button type="submit" class="btn" id="regBtn">Get My Pass</button>
+     </form>
+ </div>
+
+ <!-- SUCCESS SECTION -->
+ <div id="success-view">
+     <i class="fas fa-check-circle success-icon"></i>
+     <h2>You're on the list!</h2>
+     <p>Get ready for an amazing night.</p>
+
+     <div class="ticket-card">
+         <h3>OFFICIAL ENTRY PASS</h3>
+         <div style="border-bottom: 2px dashed #ccc; margin: 10px 0;"></div>
+         <h2 id="guestName"></h2>
+         <div class="ticket-id" id="guestID"></div>
+     </div>
+
+     <button onclick="location.reload()" class="btn" style="margin-top: 20px; background: rgba(255,255,255,0.1); border: 1px solid white;">
+         Register Another
+     </button>
+ </div>
+
+ </div>
+
+ <script>
+ const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzzdnxvNfail0R_k8laaAtSB8ujsjuJaKtk15kf_HfnUsASI0SKamVDmf9wt4Mf3lMeA/exec';
+
+ const regForm = document.getElementById('regForm');
+
+ regForm.addEventListener('submit', e => {
+     e.preventDefault();
+
+     const btn = document.getElementById('regBtn');
+     const originalText = btn.innerText;
+
+     btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Checking...';
+     btn.disabled = true;
+
+     fetch(SCRIPT_URL, { method: 'POST', body: new FormData(regForm) })
+     .then(res => res.json())
+     .then(data => {
+
+         if (data.result === 'success') {
+             document.getElementById('form-section').style.display = 'none';
+             document.getElementById('success-view').style.display = 'block';
+
+             document.getElementById('guestName').innerText = data.name;
+             document.getElementById('guestID').innerText = "ID: " + data.id;
+
+         } else {
+             alert("⚠️ Registration Failed:\n" + data.error);
+             btn.innerText = originalText;
+             btn.disabled = false;
+         }
+        })
+        .catch(err => {
+         alert("NetworkError. Please check your internet or Script URL.");
+         console.error(err);
+         btn.innerText = originalText;
+         btn.disabled = false;
+        });
+
+     });
+ </script>
+</body>
+</html>
